@@ -1,0 +1,27 @@
+*.kit.test {
+	tls internal
+
+	@langfuse host langfuse.kit.test
+	handle @langfuse {
+		reverse_proxy localhost:13000
+	}
+
+	@8000 host 8000.kit.test
+	handle @8000 {
+		reverse_proxy localhost:8000
+	}
+
+	@finance host finance.kit.test
+	handle @finance {
+		reverse_proxy localhost:31407
+	}
+
+	@finance-api host finance-api.kit.test
+	handle @finance-api {
+		reverse_proxy localhost:31507
+	}
+
+	handle {
+		respond "Unknown subdomain" 404
+	}
+}
